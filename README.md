@@ -11,6 +11,12 @@ It uses `rust` via a NIF under the hood and is essentially a wrapper over the ex
 If [available in Hex](https://hex.pm/docs/publish), the package can be installed
 by adding `speakers` to your list of dependencies in `mix.exs`:
 
+## Compilation and distribution
+```
+mix compile
+mix rustler_precompiled.download Speakers --all --print --ignore-unavailable
+```
+
 ```elixir
 def deps do
   [

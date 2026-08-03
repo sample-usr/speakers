@@ -1,7 +1,14 @@
 defmodule Speakers.NifAudio do
   @moduledoc false
 
-  use Rustler, otp_app: :speakers, crate: :speakers_nifaudio
+  version = Mix.Project.config()[:version]
+
+  use RustlerPrecompiled,
+    otp_app: :speakers,
+    crate: "speakers",
+    force_build: System.get_env("SPEAKERS_COMPILE") in ["1", "true"],
+    base_url: "https://github.com/m0rt3nlund/speakers/releases/download/v#{version}",
+    version: version
 
   def add_to_queue(_file_path), do: :erlang.nif_error(:nif_not_loaded)
   def pause(), do: :erlang.nif_error(:nif_not_loaded)

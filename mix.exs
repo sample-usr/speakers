@@ -1,10 +1,12 @@
 defmodule Speakers.MixProject do
   use Mix.Project
-
+  
+  @version "0.1.2"
+  
   def project do
     [
       app: :speakers,
-      version: "0.1.0",
+      version: @version,
       elixir: "~> 1.9",
       start_permanent: Mix.env() == :prod,
       description: description(),
@@ -23,16 +25,15 @@ defmodule Speakers.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:rustler, "~> 0.30.0"},
+      {:rustler_precompiled, "~> 0.8"},
+      {:rustler, "~> 0.37.0"},
       {:ex_doc, "~> 0.21.2", only: :dev, runtime: false}
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
     ]
   end
 
   defp description do
     """
-    Library for playing remote audio files
+    Library for accessing system information
     """
   end
 
@@ -41,7 +42,7 @@ defmodule Speakers.MixProject do
       files: ["lib", "mix.exs", "README*", "LICENSE*"],
       maintainers: ["Raza Gill"],
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/razagill/speakers"}
+      links: %{"GitHub" => "https://github.com/razagill/ex_sysinfo"}
     ]
   end
 end
